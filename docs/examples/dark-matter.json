@@ -1,0 +1,11 @@
+{
+  "mode": "require",
+  "requireFor": "agent-written",
+  "who": "anyone",
+  "dark": 0.15,
+  "context": 0.5,
+  "central": 0.7,
+  "callers": 8,
+  "maxAsks": 3,
+  "ignore": ["**/__generated__/**", "**/*.lock", "**/*.snap"]
+}

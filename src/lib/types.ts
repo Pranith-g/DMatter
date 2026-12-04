@@ -18,6 +18,20 @@ export interface Person {
   name: string;
   initials: string;
   role: string;
+  /** Logins and commit emails that belong to this person (GitHub login first). */
+  handles?: string[];
+}
+
+/** One idea an explanation has to contain, and the stems that count as mentioning it. */
+export interface RubricItem {
+  concept: string;
+  any: string[];
+}
+
+/** An explain-back question grounded in the function's code. */
+export interface Ask {
+  question: string;
+  rubric: RubricItem[];
 }
 
 export interface Constellation {
@@ -65,6 +79,8 @@ export interface Fn {
   pos: [number, number, number];
   /** Added live by the recorded agent session */
   agent?: boolean;
+  /** Indexer-generated explain-back question. Falls back to the source template. */
+  ask?: Ask;
 }
 
 export interface Evidence {
@@ -72,6 +88,8 @@ export interface Evidence {
   person: number;
   day: number;
   kind: EvidenceKind;
+  /** Wall-clock time the evidence was recorded, for evidence added after the scan */
+  at?: string;
 }
 
 export interface Universe {
@@ -87,7 +105,7 @@ export interface Universe {
 }
 
 export type Lens = "understanding" | "authorship" | "provenance" | "churn";
-export type View = "observe" | "risk" | "departure" | "incident" | "signals";
+export type View = "observe" | "risk" | "departure" | "incident" | "review" | "signals";
 
 export const LIT = 0.5;
 export const DARK = 0.15;

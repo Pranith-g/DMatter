@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { sourceOf } from "@/lib/data/sources";
+import { askFor, grade, MIN_ANSWER, needed } from "@/lib/check";
 import { firstName, pct } from "@/lib/format";
+import { useReview } from "@/lib/review";
 import { ME, useStore } from "@/lib/store";
 import type { Fn } from "@/lib/types";
 import { Icon } from "./Icon";
@@ -20,11 +21,19 @@ interface Recognition extends EventTarget {
   onerror: (() => void) | null;
 }
 
-/** Twenty seconds, one question, graded against the concepts that matter. */
+/**
+ * Twenty seconds, one question, graded against the concepts that matter. Inside a pull request check
+ * the server grades it and records the evidence, so the gate and the galaxy agree.
+ */
 export function Explain({ fn }: { fn: Fn }) {
-  const { question, rubric } = sourceOf(fn.source);
+  const ask = askFor(fn);
+  const { question, rubric } = ask;
   const universe = useStore((s) => s.universe)!;
   const reading = useStore((s) => s.reading)!;
+  const check = useStore((s) => s.session?.check);
+  const person = check?.person ?? ME;
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
   const [answer, setAnswer] = useState("");
   const [left, setLeft] = useState<number | null>(null);
   const [result, setResult] = useState<boolean[] | null>(null);
@@ -80,21 +89,38 @@ export function Explain({ fn }: { fn: Fn }) {
     r.start();
   };
 
-  const submit = () => {
+  const submit = async () => {
+    if (busy) return;
     rec.current?.stop();
-    const text = answer.toLowerCase();
-    const hits = rubric.map((r) => r.any.some((k) => text.includes(k)));
-    setResult(hits);
-    const n = hits.filter(Boolean).length;
-    if (n >= 2) {
+    let g = grade(answer, ask);
+    if (check) {
+      setBusy(true);
+      setProblem(null);
+      try {
+        g = (await useReview.getState().explain(check.id, fn.id, check.handle, answer)).grade;
+      } catch (e) {
+        setProblem((e as Error).message);
+        setBusy(false);
+        return;
+      }
+      setBusy(false);
+    }
+    setResult(g.hits);
+    if (g.passed) {
       setBefore(reading.light[fn.id]);
       s.fly({ kind: "star", fn: fn.id, close: true });
-      setTimeout(() => s.explain(fn.id, ME, n / rubric.length), s.reduced ? 0 : 650);
+      setTimeout(() => s.explain(fn.id, person, g.score), s.reduced ? 0 : 650);
     }
   };
 
   const hits = result?.filter(Boolean).length ?? 0;
-  const passed = hits >= 2;
+  const passed = hits >= needed(ask) && answer.trim().length >= MIN_ANSWER;
+  const back = check ? "Back to the pull request" : "Back to the star";
+  const leave = () => {
+    s.set({ session: null });
+    // inside a pull request, back means the gate, not the star
+    if (check) s.select(null, false);
+  };
 
   return (
     <Panel
@@ -103,8 +129,8 @@ export function Explain({ fn }: { fn: Fn }) {
       footer={
         result ? (
           passed ? (
-            <button className="btn primary" onClick={() => s.set({ session: null })}>
-              Back to the star
+            <button className="btn primary" onClick={leave}>
+              {back}
             </button>
           ) : (
             <>
@@ -117,14 +143,14 @@ export function Explain({ fn }: { fn: Fn }) {
             </>
           )
         ) : (
-          <button className="btn primary" disabled={answer.trim().length < 12} onClick={submit}>
-            Check my explanation
+          <button className="btn primary" disabled={answer.trim().length < MIN_ANSWER || busy} onClick={submit}>
+            {busy ? "Checking" : "Check my explanation"}
           </button>
         )
       }
     >
       <header className={styles.top}>
-        <button className="icon-btn" aria-label="Back to the star" onClick={() => s.set({ session: null })}>
+        <button className="icon-btn" aria-label={back} onClick={leave}>
           <Icon name="back" />
         </button>
         <div>
@@ -149,7 +175,7 @@ export function Explain({ fn }: { fn: Fn }) {
                 setAnswer(e.target.value);
               }}
               onKeyDown={(e) => {
-                if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && answer.trim().length >= 12) submit();
+                if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && answer.trim().length >= MIN_ANSWER) void submit();
               }}
             />
             <div>
@@ -162,11 +188,18 @@ export function Explain({ fn }: { fn: Fn }) {
               <span className="num">{left === null ? "About 20 seconds" : left > 0 ? `${left}s` : "Take the time you need"}</span>
             </div>
           </div>
+          {problem && (
+            <p className={styles.notyet} role="alert">
+              {problem}
+            </p>
+          )}
           {!result && (
             <p className={styles.private}>
               {micError
                 ? "The microphone was not available. Typing works just as well."
-                : "Typed answers stay on this machine. Speaking uses your browser's speech service, which may process audio remotely."}
+                : check
+                  ? `Answering as ${universe.people[person].name}. Your Dark Matter server grades the answer and keeps only the result. Speaking uses your browser's speech service, which may process audio remotely.`
+                  : "Typed answers stay on this machine. Speaking uses your browser's speech service, which may process audio remotely."}
             </p>
           )}
         </div>
@@ -176,7 +209,10 @@ export function Explain({ fn }: { fn: Fn }) {
           <strong className="num">
             {pct(before)} <i>to</i> {pct(reading.light[fn.id])}
           </strong>
-          <small>Credited to {firstName(universe.people[ME].name)}. It will fade unless someone returns to it.</small>
+          <small>
+            Credited to {firstName(universe.people[person].name)}.{" "}
+            {check ? "The pull request counts it at once." : "It will fade unless someone returns to it."}
+          </small>
         </div>
       )}
 
@@ -191,7 +227,11 @@ export function Explain({ fn }: { fn: Fn }) {
           ))}
         </ul>
       )}
-      {result && !passed && <p className={styles.notyet}>Not yet. Two of the three ideas need to be there before this counts as understood.</p>}
+      {result && !passed && (
+        <p className={styles.notyet}>
+          Not yet. {needed(ask) === rubric.length ? "Every idea needs" : `${needed(ask) === 2 ? "Two" : needed(ask)} of the ${rubric.length} ideas need`} to be there before this counts as understood.
+        </p>
+      )}
     </Panel>
   );
 }

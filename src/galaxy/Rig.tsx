@@ -27,6 +27,7 @@ const POSES: Record<View, Pose> = {
   risk: { target: [0, -2, 0], azimuth: 34, elevation: 20, fitW: 188, fitH: 116 },
   departure: { target: [0, 0, 4], azimuth: -8, elevation: 56, fitW: 224, fitH: 176 },
   incident: { target: [0, 0, 6], azimuth: -24, elevation: 32, fitW: 224, fitH: 138 },
+  review: { target: [0, 0, 5], azimuth: 12, elevation: 38, fitW: 216, fitH: 144 },
   signals: { target: [0, 0, 0], azimuth: 8, elevation: 6.5, fitW: 236, fitH: 58 },
 };
 

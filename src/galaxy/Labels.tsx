@@ -39,6 +39,7 @@ function useItems(): Item[] {
   const selected = useStore((s) => s.selected);
   const hovered = useStore((s) => s.hovered);
   const frames = useStore((s) => s.frames);
+  const marked = useStore((s) => s.marked);
   const lens = useStore((s) => s.lens);
   const phase = useStore((s) => s.phase);
 
@@ -65,6 +66,7 @@ function useItems(): Item[] {
     if (selected !== null) star(selected, 100, true);
     if (hovered !== null && hovered !== selected) star(hovered, 90, true);
     frames.forEach((f) => f.fn !== null && star(f.fn, 80));
+    marked.forEach((fn, i) => star(fn, 85 - i * 0.1, true));
     if (selected !== null) {
       const f = universe.fns[selected];
       [...f.calls.map((c) => [c, 1] as const), ...f.callers.slice(0, 6).map((c) => [c, 0] as const)].forEach(([c]) => star(c, 20 + universe.fns[c].centrality));
@@ -100,7 +102,7 @@ function useItems(): Item[] {
         .getState()
         .wells.slice(0, 5)
         .forEach((w, i) => star(w.fn, 50 - i));
-    } else if (frames.length === 0 || selected === null) {
+    } else if ((frames.length === 0 && marked.length === 0) || selected === null) {
       universe.constellations.forEach((c) => {
         const st = stats[c.id];
         if (!st || (focus !== null && focus !== c.id)) return;
@@ -121,7 +123,7 @@ function useItems(): Item[] {
       });
     }
     return items;
-  }, [universe, reading, stats, view, focus, hoverCon, selected, hovered, frames, lens, phase]);
+  }, [universe, reading, stats, view, focus, hoverCon, selected, hovered, frames, marked, lens, phase]);
 }
 
 /** DOM half: real text, real buttons. */

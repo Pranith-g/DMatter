@@ -93,7 +93,14 @@ function pickOwner(rng: Rng, owners: Spec["owners"]): number {
 
 export function generateUniverse(): Universe {
   const rng = makeRng(20261204);
-  const people: Person[] = PEOPLE.map((p, id) => ({ ...p, id }));
+  const people: Person[] = PEOPLE.map((p, id) => {
+    const login = p.name
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z]+/g, "-");
+    return { ...p, id, handles: [login, `${login.split("-")[0]}@kestrel.dev`] };
+  });
   const constellations: Constellation[] = [];
   const files: SourceFile[] = [];
   const fns: Fn[] = [];
@@ -296,6 +303,16 @@ export function generateUniverse(): Universe {
   files[dispatch.file].path = "kernel/scheduler.ts";
   dispatch.line = 112;
   link(dispatch, runWindow.id);
+
+  /* Named functions keep the lines the traces quote; the rest of their file moves after them. */
+  for (const pinned of [drift, settle, idem, runWindow, dispatch]) {
+    let line = pinned.line + pinned.loc + 3;
+    for (const i of files[pinned.file].fns) {
+      if (i === pinned.id) continue;
+      fns[i].line = line;
+      line += fns[i].loc + 3;
+    }
+  }
 
   /* Change frequency. */
   for (const f of fns) {

@@ -5,3 +5,5 @@ out
 next-env.d.ts
 .env*
 .impeccable/review
+.dark-matter
+.playwright-mcp

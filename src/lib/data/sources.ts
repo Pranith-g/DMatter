@@ -4,17 +4,14 @@
  * read, toured and explained.
  */
 
+import type { RubricItem } from "../types";
+export type { RubricItem };
+
 export interface TourStop {
   /** inclusive, zero-based line range in the excerpt */
   lines: [number, number];
   title: string;
   text: string;
-}
-
-export interface RubricItem {
-  concept: string;
-  /** Any stem that counts as evidence the concept was mentioned */
-  any: string[];
 }
 
 export interface Source {

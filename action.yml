@@ -1,0 +1,53 @@
+name: Dark Matter understanding check
+description: Flags pull requests whose agent-written changes touch dark, heavily used code, and asks for a twenty-second explain-back before merge.
+author: Dark Matter
+branding:
+  icon: eye
+  color: gray-dark
+
+inputs:
+  server:
+    description: Address of your Dark Matter server, such as https://dark-matter.example.com
+    required: true
+  token:
+    description: The server's DARK_MATTER_TOKEN, when it has one. Store it as a secret.
+    required: false
+    default: ""
+  github-token:
+    description: Token for reading the pull request, writing the comment and setting the status.
+    required: false
+    default: ${{ github.token }}
+  policy:
+    description: Path to the policy file.
+    required: false
+    default: .github/dark-matter.json
+  comment:
+    description: Keep one comment on the pull request up to date ("true" or "false").
+    required: false
+    default: "true"
+  fail-on-error:
+    description: Fail the job when the server cannot be reached. By default an error only warns, so an outage never blocks a team.
+    required: false
+    default: "false"
+
+outputs:
+  verdict:
+    description: explain, clear, note, unindexed or off
+    value: ${{ steps.check.outputs.verdict }}
+  url:
+    description: The review page for this pull request
+    value: ${{ steps.check.outputs.url }}
+
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      run: node "${{ github.action_path }}/bin/dark-matter-check.mjs"
+      env:
+        DARK_MATTER_URL: ${{ inputs.server }}
+        DARK_MATTER_TOKEN: ${{ inputs.token }}
+        DARK_MATTER_POLICY: ${{ inputs.policy }}
+        DARK_MATTER_COMMENT: ${{ inputs.comment }}
+        DARK_MATTER_FAIL_ON_ERROR: ${{ inputs.fail-on-error }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}

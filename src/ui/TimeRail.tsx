@@ -24,7 +24,7 @@ export function TimeRail() {
   const [hover, setHover] = useState<number | null>(null);
   const s = useStore.getState();
   // these views describe the present; scrubbing them would mix two questions
-  const fixed = view === "departure" || view === "incident";
+  const fixed = view === "departure" || view === "incident" || view === "review";
 
   const paths = useMemo(() => {
     if (history.length < 2) return null;

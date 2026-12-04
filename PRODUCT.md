@@ -36,10 +36,14 @@ Local-first. Signals come from agent logs, co-author trailers and a VS Code exte
 
 ## Capabilities and Constraints
 
-- Views: Observe, Risk, Departure, Incident, Signals. One persistent galaxy behind all of them.
+- Views: Observe, Risk, Departure, Incident, Review, Signals. One persistent galaxy behind all of them.
+- The pull request check is the daily surface: a GitHub Action, a CLI and an API that flag agent-written diffs
+  touching dark, heavily used code nobody on the pull request understands, and can hold the merge until
+  someone explains it back. The galaxy is the hook; the integration brings people back.
 - Risk = darkness x change frequency x call-graph centrality. It picks three stars worth asking about.
 - Vocabulary: lit (0.50 and above), fading (0.15 to 0.50), dark (below 0.15).
-- Not built yet: tree-sitter parsing, embeddings + UMAP, agent-log ingestion, VS Code extension, LLM grading.
+- Not built yet: tree-sitter parsing, embeddings + UMAP, agent-log ingestion, VS Code extension, LLM grading,
+  GitHub sign-in for explain-back identity, a hosted database for serverless deployments.
 - Undecided: pricing, hosting, integrations beyond VS Code.
 
 ## Brand Commitments

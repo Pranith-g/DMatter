@@ -16,7 +16,7 @@ const READINGS: [string, string][] = [
 ];
 const KEYS: [string, string][] = [
   ["Ctrl K", "Find anything"],
-  ["1 to 5", "Switch view"],
+  ["1 to 6", "Switch view"],
   ["G", "Show every call"],
   ["+ and -", "Approach and retreat"],
   ["Esc", "Step back out"],

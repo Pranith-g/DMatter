@@ -68,14 +68,22 @@ export function Tour({ fn }: { fn: Fn }) {
       label={`Tour of ${fn.name}`}
       footer={
         <>
-          <button className="btn primary" onClick={() => s.set({ session: { mode: "explain", fn: fn.id } })}>
+          <button className="btn primary" onClick={() => s.set({ session: { mode: "explain", fn: fn.id, check: useStore.getState().session?.check } })}>
             Explain it back
           </button>
         </>
       }
     >
       <header className={styles.top}>
-        <button className="icon-btn" aria-label="Back to the star" onClick={() => s.set({ session: null })}>
+        <button
+          className="icon-btn"
+          aria-label={useStore.getState().session?.check ? "Back to the pull request" : "Back to the star"}
+          onClick={() => {
+            const inCheck = !!useStore.getState().session?.check;
+            s.set({ session: null });
+            if (inCheck) s.select(null, false);
+          }}
+        >
           <Icon name="back" />
         </button>
         <div>

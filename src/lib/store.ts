@@ -61,7 +61,10 @@ interface State {
   frames: TraceFrame[];
   frame: number;
 
-  session: { mode: "tour" | "explain"; fn: number } | null;
+  /** an explain-back for a pull request check is graded on the server and credited to `person` */
+  session: { mode: "tour" | "explain"; fn: number; check?: { id: string; person: number; handle: string } } | null;
+  /** stars the current view is about, labelled in space */
+  marked: number[];
 
   palette: boolean;
   help: boolean;
@@ -89,7 +92,7 @@ interface State {
   openTrace: (text: string) => number;
   setFrame: (i: number) => void;
   clearTrace: () => void;
-  set: (p: Partial<Pick<State, "session" | "palette" | "help" | "catalogOpen" | "sheetOpen" | "callGraph" | "quality" | "reduced" | "touched" | "announce">>) => void;
+  set: (p: Partial<Pick<State, "session" | "marked" | "palette" | "help" | "catalogOpen" | "sheetOpen" | "callGraph" | "quality" | "reduced" | "touched" | "announce">>) => void;
 }
 
 /** The person using this session. Explain-backs are credited to them. */
@@ -156,6 +159,7 @@ export const useStore = create<State>((set, get) => {
     frame: -1,
 
     session: null,
+    marked: [],
 
     palette: false,
     help: false,
@@ -175,10 +179,10 @@ export const useStore = create<State>((set, get) => {
     setView: (view) => {
       if (view === get().view) return;
       const leavingDeparture = get().view === "departure";
-      set({ view, session: null, focus: null, hovered: null, hoverCon: null, playing: false, sheetOpen: false });
+      set({ view, session: null, marked: [], focus: null, hovered: null, hoverCon: null, playing: false, sheetOpen: false });
       if (view !== "observe") set({ lens: "understanding" });
       if (leavingDeparture && get().gone.some((g) => g > 0)) get().clearGone();
-      if (view === "departure" || view === "incident") get().setDay(0);
+      if (view === "departure" || view === "incident" || view === "review") get().setDay(0);
     },
     setLens: (lens) => set({ lens, wave: { origin: [0, 0, 0], speed: 190 } }),
     setDay: (day) => {

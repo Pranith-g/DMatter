@@ -11,6 +11,7 @@ export const VIEWS: { id: View; href: string; label: string }[] = [
   { id: "risk", href: "/risk", label: "Risk" },
   { id: "departure", href: "/departure", label: "Departure" },
   { id: "incident", href: "/incident", label: "Incident" },
+  { id: "review", href: "/review", label: "Review" },
   { id: "signals", href: "/signals", label: "Signals" },
 ];
 
