@@ -1,0 +1,130 @@
+.grip {
+  display: none;
+}
+.footer {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+}
+.footer > * {
+  flex: 1;
+}
+
+.section {
+  padding: 18px 18px 20px;
+}
+.section + .section {
+  border-top: 1px solid var(--line);
+}
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.head h3 {
+  font-size: var(--fs-m);
+}
+.head span {
+  white-space: nowrap;
+  font-size: var(--fs-s);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.star {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: calc(100% + 20px);
+  margin: 0 -10px;
+  padding: 7px 10px;
+  border-radius: var(--r);
+  color: var(--ink-3);
+  transition: background 120ms;
+}
+.star:hover,
+.star:focus-visible {
+  background: var(--plate-3);
+}
+.star[aria-current="true"] {
+  background: var(--plate-3);
+}
+.starText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.starText > span {
+  color: var(--ink);
+  font-size: var(--fs-s);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.starText small {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.starRight {
+  font-size: var(--fs-s);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.glint {
+  display: inline-block;
+  flex: none;
+  border-radius: 50%;
+  border: 1.25px solid transparent;
+  transition: background 500ms, border-color 500ms;
+}
+
+.bar {
+  position: relative;
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.bar i {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  border-radius: 2px;
+  transition: transform 420ms var(--out), background 420ms;
+}
+.bar .ghost {
+  background: var(--line-2);
+}
+
+@media (max-width: 860px) {
+  .grip {
+    display: grid;
+    place-items: center;
+    height: 20px;
+    flex: none;
+    width: 100%;
+  }
+  .grip i {
+    width: 34px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--line-2);
+  }
+  .section:first-child {
+    padding-top: 4px;
+  }
+  .star {
+    padding-block: 10px;
+  }
+}

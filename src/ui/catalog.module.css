@@ -1,0 +1,127 @@
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 10px;
+  background: var(--plate);
+}
+.head h2 {
+  font-size: var(--fs-m);
+}
+.head select {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font-size: var(--fs-s);
+  text-align: right;
+  cursor: pointer;
+}
+.head select:hover {
+  color: var(--ink);
+}
+.head option {
+  background: var(--plate-2);
+  color: var(--ink);
+}
+.list {
+  padding: 0 8px 16px;
+}
+.con {
+  display: grid;
+  grid-template-columns: 1fr 72px 34px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--r);
+  color: var(--ink-2);
+  transition: background 120ms, color 120ms;
+}
+.con span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.con b {
+  font-weight: 400;
+  font-size: var(--fs-s);
+  text-align: right;
+  color: var(--ink-3);
+}
+.con:hover,
+.con[data-hot="true"] {
+  background: var(--plate-3);
+  color: var(--ink);
+}
+li[data-open="true"] > .con {
+  color: var(--ink);
+  background: var(--plate-3);
+}
+.spectrum {
+  display: flex;
+  height: 6px;
+  border-radius: 1px;
+  overflow: hidden;
+}
+.spectrum i {
+  flex-basis: 0;
+  transition: flex-grow 500ms var(--out);
+}
+
+.files {
+  padding: 4px 0 8px 2px;
+}
+.file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 3px 12px 3px 10px;
+  color: var(--ink-3);
+  font-size: var(--fs-s);
+  border-radius: var(--r);
+}
+.file span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file:hover {
+  color: var(--ink);
+}
+.file svg {
+  transition: rotate 180ms var(--out);
+}
+.file[aria-expanded="true"] {
+  color: var(--ink);
+}
+.file[aria-expanded="true"] svg {
+  rotate: 90deg;
+}
+.fns {
+  padding: 2px 0 6px 27px;
+}
+.fns button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 2px 10px 2px 0;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+.fns button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fns button:hover,
+.fns button[aria-current="true"] {
+  color: var(--ink);
+}

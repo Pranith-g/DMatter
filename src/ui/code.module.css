@@ -1,0 +1,84 @@
+.code {
+  margin: 0;
+}
+.code pre {
+  overflow: auto;
+  max-height: 320px;
+  margin: 0 -18px;
+  padding: 8px 0;
+  background: var(--void);
+  border-block: 1px solid var(--line);
+  font: 400 11.5px / 1.65 var(--mono);
+  color: var(--ink-2);
+  position: relative;
+}
+.code code {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  padding-right: 18px;
+  font: inherit;
+  transition: opacity 360ms, background 360ms;
+}
+.code code[data-dim="true"] {
+  opacity: 0.32;
+}
+.code code > i {
+  position: sticky;
+  left: 0;
+  flex: none;
+  width: 50px;
+  padding-right: 12px;
+  margin-right: 10px;
+  text-align: right;
+  font-style: normal;
+  color: var(--ink-3);
+  background: var(--void);
+  /* provenance lives in the gutter */
+  border-right: 1px solid var(--human);
+}
+.code code[data-agent="true"] > i {
+  border-right-color: var(--agent);
+}
+.code code > span {
+  white-space: pre;
+}
+.k {
+  color: #c9c2b4;
+}
+.f {
+  color: var(--ink);
+}
+.s {
+  color: #d8b78a;
+}
+.n {
+  color: #d8b78a;
+}
+.c {
+  color: var(--ink-3);
+  font-style: italic;
+}
+.code figcaption {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+.code figcaption span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.code figcaption span:last-child {
+  margin-left: auto;
+}
+.code figcaption i {
+  width: 2px;
+  height: 10px;
+  background: var(--human);
+}
+.code figcaption i[data-agent="true"] {
+  background: var(--agent);
+}

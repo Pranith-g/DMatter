@@ -1,0 +1,131 @@
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 10px 0 18px;
+}
+.top > div {
+  min-width: 0;
+}
+.top h2 {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.top p {
+  font-size: var(--fs-s);
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.state {
+  padding: 14px 18px 20px;
+}
+.verdict {
+  font-size: var(--fs-xl);
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+.empty {
+  color: var(--ink-2);
+  font-size: var(--fs-s);
+}
+
+.people {
+  display: grid;
+  gap: 5px;
+  margin-top: 14px;
+}
+.people li {
+  display: grid;
+  grid-template-columns: 1fr 96px 34px;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-s);
+  color: var(--ink-2);
+}
+.people [data-first="true"] {
+  color: var(--ink);
+}
+.people b {
+  font-weight: 400;
+  text-align: right;
+}
+
+.decay {
+  margin: 0;
+}
+.decay svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  cursor: crosshair;
+}
+.threshold {
+  stroke: var(--line-2);
+}
+.today,
+.cross {
+  stroke: var(--line-2);
+}
+.cross {
+  stroke: var(--ink-3);
+}
+.best,
+.other {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.best {
+  stroke: var(--ink);
+}
+.other {
+  stroke: var(--ink-3);
+  opacity: 0.6;
+  stroke-width: 1.5;
+}
+.decay figcaption {
+  margin-top: 7px;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  min-height: 17px;
+}
+
+.factors {
+  display: grid;
+  gap: 9px;
+}
+.factors li {
+  display: grid;
+  grid-template-columns: 76px 1fr 132px;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-s);
+}
+.factors small {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.evidence li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  font-size: var(--fs-s);
+  color: var(--ink-2);
+}
+.evidence small {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  white-space: nowrap;
+}

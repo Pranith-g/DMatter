@@ -1,0 +1,92 @@
+.help {
+  width: min(760px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 24px 28px 26px;
+  border: 1px solid var(--line-2);
+  border-radius: 9px;
+  background: var(--plate-2);
+  color: var(--ink);
+  box-shadow: 0 30px 90px rgb(0 0 0 / 0.75);
+  overflow-y: auto;
+}
+.help::backdrop {
+  background: rgb(4 5 7 / 0.5);
+}
+.help header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.help h2 {
+  font-size: var(--fs-xl);
+  letter-spacing: -0.02em;
+}
+.cols {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 44px;
+}
+.help dl > div {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-s);
+}
+.help dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+.ramp {
+  margin-top: 18px;
+}
+.ramp i {
+  display: block;
+  height: 8px;
+  border-radius: 2px;
+}
+.ramp p {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+.help fieldset {
+  border: 0;
+  padding: 0;
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: var(--fs-s);
+  color: var(--ink-2);
+}
+.help legend {
+  padding: 0;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+.help label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.help input {
+  accent-color: var(--lit);
+}
+.note {
+  margin-top: 22px;
+  color: var(--ink-3);
+  font-size: var(--fs-s);
+}
+@media (max-width: 720px) {
+  .cols {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}

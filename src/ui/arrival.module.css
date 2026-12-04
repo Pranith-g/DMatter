@@ -1,0 +1,85 @@
+.arrival {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  cursor: pointer;
+  transition: opacity 500ms;
+}
+.arrival[data-leaving="true"] {
+  opacity: 0;
+}
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+  animation: fade 600ms 250ms both;
+}
+.error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 24px;
+  background: var(--void);
+}
+.error h1 {
+  font-size: var(--fs-xl);
+}
+.error p {
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+
+.title {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0 clamp(22px, 5vw, 76px) clamp(88px, 12vh, 124px);
+  background: linear-gradient(0deg, rgb(4 5 7 / 0.92) 12%, rgb(4 5 7 / 0.6) 55%, transparent);
+  padding-top: 130px;
+}
+.title h1 {
+  font-size: clamp(22px, 4.1vw, 60px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.032em;
+}
+.title span {
+  display: block;
+  animation: rise 1300ms var(--out) both;
+}
+.title span + span {
+  animation-delay: 260ms;
+}
+.title[class] span {
+  text-wrap: nowrap;
+}
+
+.skip {
+  position: absolute;
+  right: clamp(22px, 5vw, 76px);
+  bottom: clamp(32px, 5vh, 54px);
+  color: var(--ink-3);
+  font-size: var(--fs-s);
+}
+.skip:hover {
+  color: var(--ink);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(14px);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

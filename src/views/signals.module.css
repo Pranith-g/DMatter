@@ -1,0 +1,353 @@
+.deck {
+  position: absolute;
+  inset: auto 0 var(--rail) 0;
+  height: 62vh;
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr 1.05fr;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1.12fr);
+  grid-template-areas: "debt fading stream" "coverage coverage stream2";
+  background: linear-gradient(180deg, transparent, var(--plate) 36px);
+  padding-top: 24px;
+  pointer-events: auto;
+}
+.debt {
+  grid-area: debt;
+}
+.plot:nth-child(2) {
+  grid-area: fading;
+}
+.stream {
+  grid-area: stream;
+}
+.coverage {
+  grid-area: coverage;
+}
+.plot:nth-child(5) {
+  grid-area: stream2;
+}
+
+.plot {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 20px 12px;
+  border-top: 1px solid var(--line);
+}
+.plot + .plot {
+  border-left: 1px solid var(--line);
+}
+.coverage {
+  border-left: 0 !important;
+}
+.plot header {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+.plot h2 {
+  font-size: var(--fs-m);
+  white-space: nowrap;
+}
+.plot header > span {
+  font-size: var(--fs-s);
+  color: var(--ink-3);
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.plot select {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  text-align: right;
+  cursor: pointer;
+}
+.plot select:hover {
+  color: var(--ink);
+}
+.plot option {
+  background: var(--plate-2);
+  color: var(--ink);
+}
+
+/* columns */
+.columns {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 3px;
+  margin: 6px 0 0 40px;
+  border-bottom: 1px solid var(--line-2);
+}
+.grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+.grid::before {
+  content: attr(data-label);
+  position: absolute;
+  right: calc(100% + 8px);
+  top: -8px;
+  font-size: 11px;
+  font-style: normal;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.columns > span {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2px;
+  transition: opacity 120ms;
+}
+.columns > span[data-dim="true"] {
+  opacity: 0.45;
+}
+.columns > span > i {
+  width: min(100%, 18px);
+}
+.columns > span > i:first-child {
+  border-radius: 2px 2px 0 0;
+}
+.columns em {
+  position: absolute;
+  width: min(100%, 18px);
+  height: 2px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1.5px var(--plate);
+}
+.key {
+  flex: none;
+  display: flex;
+  gap: 18px;
+  margin: 8px 0 0 40px;
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
+.key li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.key i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+.key em {
+  width: 12px;
+  height: 2px;
+  background: var(--ink);
+}
+
+/* going out */
+.small {
+  flex: 1;
+  min-height: 36px;
+  display: flex;
+  gap: 3px;
+  border-bottom: 1px solid var(--line-2);
+}
+.small span {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  transition: opacity 120ms;
+}
+.small span[data-dim="true"] {
+  opacity: 0.45;
+}
+.small i {
+  width: min(100%, 22px);
+  background: var(--fading);
+  border-radius: 3px 3px 0 0;
+}
+.sub {
+  margin: 10px 0 2px;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+.next button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 2px 0;
+  font-size: var(--fs-s);
+  color: var(--ink-2);
+}
+.next button:hover {
+  color: var(--ink);
+}
+.next span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.next small {
+  color: var(--ink-3);
+}
+
+/* stream */
+.stream ol {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 -10px;
+  mask-image: linear-gradient(180deg, #000 82%, transparent);
+}
+.stream button {
+  display: grid;
+  grid-template-columns: 58px auto 1fr;
+  gap: 8px;
+  width: 100%;
+  padding: 3px 10px;
+  font-size: var(--fs-s);
+  color: var(--ink-2);
+  border-radius: var(--r);
+  white-space: nowrap;
+}
+.stream button:hover {
+  background: var(--plate-3);
+}
+.stream time {
+  color: var(--ink-3);
+}
+.stream b {
+  font-weight: 400;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.none {
+  color: var(--ink-2);
+  font-size: var(--fs-s);
+}
+
+/* coverage */
+.coverage table {
+  flex: 1;
+  min-height: 0;
+  width: calc(100% - 34px);
+  border-collapse: separate;
+  border-spacing: 2px;
+  table-layout: fixed;
+}
+.coverage thead td {
+  width: 112px;
+}
+.coverage thead th {
+  height: 54px;
+  padding: 0 0 4px;
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--ink-3);
+  text-align: left;
+  vertical-align: bottom;
+}
+.coverage thead span {
+  display: block;
+  width: 0;
+  white-space: nowrap;
+  translate: 14px 0;
+  rotate: -36deg;
+  transform-origin: 0 100%;
+}
+.coverage tbody th {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--ink-2);
+  text-align: left;
+  white-space: nowrap;
+  padding: 0;
+}
+.coverage tbody td {
+  padding: 0;
+  position: relative;
+  height: 8px;
+}
+.coverage td > i {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+}
+.coverage td[data-on="true"] > i {
+  outline: 1.5px solid var(--ink);
+}
+
+/* mix */
+.mix {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.mix li {
+  display: grid;
+  grid-template-columns: 128px 1fr 48px;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-s);
+  color: var(--ink-2);
+}
+.mix svg {
+  width: 100%;
+  height: 22px;
+  display: block;
+  border-bottom: 1px solid var(--line);
+}
+.mix b {
+  font-weight: 400;
+  text-align: right;
+}
+
+@media (max-width: 1180px) {
+  .deck {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 250px 300px 300px;
+    grid-template-areas: "debt fading" "coverage coverage" "stream stream2";
+    overflow-y: auto;
+  }
+}
+@media (max-width: 860px) {
+  .deck {
+    bottom: calc(52px + var(--rail) + env(safe-area-inset-bottom));
+    height: calc(62dvh - 52px);
+    display: block;
+  }
+  .plot {
+    border-left: 0 !important;
+    height: 270px;
+  }
+  .coverage {
+    height: 330px;
+    overflow-x: auto;
+  }
+  .coverage table {
+    min-width: 720px;
+  }
+  .plot header {
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+  .plot header > span {
+    white-space: normal;
+    text-align: left;
+  }
+}

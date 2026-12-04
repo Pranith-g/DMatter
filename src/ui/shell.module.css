@@ -1,0 +1,113 @@
+.shell {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  touch-action: none;
+}
+
+/* the interface stays out of the way until the galaxy has arrived */
+.chrome {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 900ms 350ms var(--out);
+}
+.shell[data-phase="ready"] .chrome {
+  opacity: 1;
+}
+.main {
+  display: contents;
+}
+
+/* panels are walls of the observatory, not floating cards */
+.left,
+.right {
+  position: absolute;
+  top: var(--bar);
+  bottom: var(--rail);
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  background: var(--plate);
+}
+.left {
+  left: 0;
+  width: var(--left);
+  border-right: 1px solid var(--line);
+}
+.left.wide {
+  width: var(--wide);
+}
+.right {
+  right: 0;
+  width: var(--right);
+  border-left: 1px solid var(--line);
+}
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 1180px) {
+  .right {
+    width: 320px;
+  }
+  .left.wide {
+    width: 300px;
+  }
+  .left.catalog {
+    translate: -102% 0;
+    z-index: 4;
+    transition: translate 320ms var(--out), visibility 0s 320ms;
+    visibility: hidden;
+  }
+  .left.catalog[data-open="true"] {
+    translate: 0 0;
+    visibility: visible;
+    transition: translate 320ms var(--out);
+  }
+}
+
+@media (max-width: 860px) {
+  .left,
+  .left.wide,
+  .right {
+    width: 100%;
+    border: 0;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: calc(52px + var(--rail) + env(safe-area-inset-bottom));
+    height: 148px;
+    border-top: 1px solid var(--line);
+    transition: height 340ms var(--out), bottom 340ms var(--out);
+  }
+  .left.catalog {
+    bottom: 0;
+    top: var(--bar);
+    height: auto;
+    width: min(320px, 86vw);
+  }
+  .right[data-sheet="open"],
+  .left[data-sheet="open"] {
+    bottom: 0;
+    height: 56dvh;
+    z-index: 6;
+  }
+  /* one sheet at a time: the view's own panel, until a star is selected */
+  .left:not(.catalog)[data-covered="true"] {
+    display: none;
+  }
+  .right[data-secondary="true"] {
+    display: none;
+  }
+}
