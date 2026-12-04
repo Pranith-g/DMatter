@@ -238,7 +238,7 @@ if (inActions) {
         await gh.call(`/repos/${ctx.repo}/issues/${ctx.n}/comments`, { method: "POST", body: JSON.stringify({ body: markdown }) });
       }
     } catch (e) {
-      warn(`Could not write the pull request comment (${e.message}). Grant "pull-requests: write", or use pull_request_target for forks.`);
+      warn(`Could not write the pull request comment (${e.message}). Grant "pull-requests: write". Pull requests from forks get a read-only token under the pull_request trigger; see docs/PR-CHECK.md.`);
     }
   }
 

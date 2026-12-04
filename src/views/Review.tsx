@@ -611,7 +611,7 @@ function Gate({ view }: { view: CheckView }) {
 
 const WORKFLOW = `name: Dark Matter
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, ready_for_review, review_requested]
   pull_request_review:
     types: [submitted]
@@ -625,9 +625,11 @@ jobs:
   understanding:
     runs-on: ubuntu-latest
     steps:
-      # the base branch only: the policy file, never the pull request's code
+      # the base branch, so a pull request cannot loosen its own policy
       - uses: actions/checkout@v4
-      - uses: your-org/dark-matter@main
+        with:
+          ref: \${{ github.event.pull_request.base.sha }}
+      - uses: Pranith-g/DMatter@master
         with:
           server: \${{ vars.DARK_MATTER_URL }}
           token: \${{ secrets.DARK_MATTER_TOKEN }}`;

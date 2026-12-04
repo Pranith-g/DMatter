@@ -46,9 +46,16 @@ next pull request that touches it has nothing to ask.
 3. **Require the status** `dark-matter/understanding` in branch protection, if you want the gate to block merges.
 4. Optionally, **tune the policy** in `.github/dark-matter.json`. See [`examples/dark-matter.json`](examples/dark-matter.json).
 
-The workflow uses `pull_request_target` so that it works for pull requests from forks. That is safe here
-because the action never checks out or runs code from the pull request: it reads the diff through the
-GitHub API, and the policy file comes from the base branch, so a pull request cannot loosen its own policy.
+The workflow uses the `pull_request` trigger and checks out the **base** commit, so the policy file comes
+from the base branch and a pull request cannot loosen its own policy. The action never runs code from the
+pull request: it reads the diff through the GitHub API.
+
+**Pull requests from forks.** GitHub gives fork pull requests a read-only token and no secrets under
+`pull_request`, so the check runs but cannot comment or set the status (it warns instead). To cover forks,
+switch the trigger to `pull_request_target`. Since December 2, 2026 GitHub blocks that trigger on public
+repositories by default, and a run fails with "Startup failure" until a repository admin allows it:
+**Settings → Actions → Policies**, then create an event policy that permits `pull_request_target`.
+The action stays safe under that trigger for the same reason as above: it never executes pull request code.
 
 To turn the status green the moment the last explanation lands, give the server a `GITHUB_TOKEN`
 (a fine-grained token with "Commit statuses: write" on the repositories). Without it, the status updates
