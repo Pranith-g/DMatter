@@ -7,3 +7,7 @@ next-env.d.ts
 .impeccable/review
 .dark-matter
 .playwright-mcp
+.vercel
+.idea/
+.vscode/
+.DS_Store
