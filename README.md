@@ -10,6 +10,7 @@ visible only through gravitational lensing: the way it bends the galaxy behind i
 npm install
 npm run dev        # http://localhost:3000
 npm run build && npm start
+npm run typecheck  # TypeScript check, no emit
 ```
 
 Useful URL flags: `?skip` skips the arrival sequence, `?flat` forces the non-WebGL map.
